@@ -25,7 +25,11 @@
   "applicationCategory": "LifestyleApplication",
   "inLanguage": "sk",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
-  "url": "https://domenicofr.github.io/moj-chram-app/"
+  "url": "https://domenicofr.github.io/moj-chram-app/",
+  "sameAs": [
+    "https://apps.apple.com/sk/app/id6834092980",
+    "https://play.google.com/store/apps/details?id=sk.mojchram.app"
+  ]
 }
 </script>
 <style>
@@ -99,11 +103,8 @@
   h1 { font-size: clamp(40px, 6.4vw, 68px); line-height: 1.04; letter-spacing: -.025em; margin: 0 0 20px; }
   h1 span { color: var(--accent); }
   .lead { font-size: 21px; color: var(--muted); margin: 0 0 28px; max-width: 32em; }
-  .soon {
-    display: inline-flex; align-items: center; gap: 10px; background: var(--card); box-shadow: var(--shadow);
-    border-radius: 999px; padding: 10px 20px 10px 14px; font-size: 17px; font-weight: 600;
-  }
-  .soon svg { width: 26px; height: 26px; flex: none; }
+  .stores { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .stores img { height: 54px; width: auto; }
   .ticks { list-style: none; padding: 0; margin: 26px 0 0; display: flex; flex-wrap: wrap; gap: 8px 22px; color: var(--muted); font-size: 16px; }
   .ticks li::before { content: "✓"; color: var(--gold); font-weight: 700; margin-right: 6px; }
   .phone {
@@ -116,7 +117,7 @@
     .hero .wrap { grid-template-columns: 1fr; gap: 44px; text-align: center; }
     .eyebrow::after { margin-left: auto; margin-right: auto; }
     .lead { margin-left: auto; margin-right: auto; }
-    .ticks { justify-content: center; }
+    .stores, .ticks { justify-content: center; }
   }
 
   /* Časti */
@@ -173,6 +174,21 @@
   .privacy p:last-child { margin: 0; }
   @media (max-width: 640px) { .privacy { grid-template-columns: 1fr; padding: 28px 22px; } }
 
+  /* Zapojené farnosti */
+  .joined { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 22px; padding: 0; list-style: none; }
+  .joined li { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 10px 20px; font-weight: 700; }
+  .joined li span { color: var(--muted); font-weight: 400; }
+
+  /* Stiahnuť */
+  .cta { text-align: center; }
+  .cta .intro { margin-left: auto; margin-right: auto; }
+  .cta .stores { justify-content: center; }
+  .qr { display: flex; justify-content: center; gap: 40px; margin-top: 30px; }
+  .qr figure { margin: 0; background: #FFFFFF; border-radius: 20px; padding: 14px 14px 10px; box-shadow: var(--shadow); }
+  .qr img { width: 150px; height: 150px; }
+  .qr figcaption { color: #22427A; font-weight: 700; font-size: 15px; margin-top: 6px; }
+  @media (max-width: 720px) { .qr { display: none; } }
+
   /* Rosario */
   .sister {
     border: 1px solid var(--line); border-radius: 28px; padding: 32px;
@@ -183,6 +199,8 @@
   .sister p { margin: 0 0 16px; color: var(--muted); }
   .sister .row { display: flex; flex-wrap: wrap; gap: 10px; }
   .ig { display: inline-flex; align-items: center; gap: 8px; }
+  .fb { display: inline-flex; align-items: center; gap: 8px; }
+  .fb svg { width: 22px; height: 22px; padding: 3px; border-radius: 7px; color: #fff; background: #1877F2; }
   .ig svg { width: 22px; height: 22px; padding: 3px; border-radius: 7px; color: #fff;
     background: linear-gradient(45deg, #F9A825, #E1306C 55%, #833AB4); }
   @media (max-width: 560px) { .sister { grid-template-columns: 1fr; padding: 26px 22px; } }
@@ -204,7 +222,7 @@
       <a href="#funkcie">Funkcie</a>
       <a href="#farnosti">Pre farnosti</a>
       <a href="#sukromie">Súkromie</a>
-      <a class="btn" href="#farnosti">Zapojiť farnosť</a>
+      <a class="btn" href="#stiahnut">Stiahnuť</a>
     </nav>
   </div>
 </header>
@@ -214,11 +232,13 @@
 <section class="hero">
   <div class="wrap">
     <div>
-      <p class="eyebrow">Aplikácia pre farnosti</p>
+      <p class="eyebrow">Teraz v App Store a Google Play</p>
       <h1>Vaša farnosť <span>vždy po ruke</span></h1>
       <p class="lead">Oznamy, časy svätých omší a spovedania a upozornenia z vašej farnosti na jednom mieste. Vyberiete si svoj kostol a appka vám dá vedieť, keď sa niečo zmení.</p>
-      <!-- Keď appka vyjde, sem prídu tlačidlá App Store a Google Play -->
-      <p class="soon"><svg viewBox="0 0 24 24" fill="none" stroke="var(--gold-line)" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Čoskoro v App Store a Google Play</p>
+      <div class="stores">
+        <a href="https://apps.apple.com/sk/app/id6834092980"><img src="obrazky/app-store.png" alt="Stiahnuť na App Store" width="161" height="54"></a>
+        <a href="https://play.google.com/store/apps/details?id=sk.mojchram.app&amp;hl=sk"><img src="obrazky/google-play.png" alt="Získajte to na Google Play" width="140" height="54"></a>
+      </div>
       <ul class="ticks">
         <li>Zadarmo</li>
         <li>Bez reklám</li>
@@ -226,7 +246,7 @@
         <li>Pre rímskokatolícke aj gréckokatolícke farnosti</li>
       </ul>
     </div>
-    <div class="phone"><img src="obrazky/snimka-domov.jpg" alt="Domovská obrazovka appky Môj chrám s najbližšou svätou omšou a dlaždicami Oznamy, Bohoslužby, Spovedanie, Kostoly, Kontakt a V okolí" width="603" height="1311"></div>
+    <div class="phone"><img src="obrazky/snimka-domov.jpg" alt="Domovská obrazovka appky Môj chrám s najbližšou svätou omšou a dlaždicami Bohoslužby, Spovedanie, Kostoly, Kontakt a V okolí" width="603" height="1311"></div>
   </div>
 </section>
 
@@ -282,6 +302,18 @@
   </div>
 </section>
 
+<section id="zapojene">
+  <div class="wrap">
+    <h2>Zapojené farnosti</h2>
+    <p class="intro">V týchto farnostiach nájdete v appke oznamy, program bohoslužieb a upozornenia priamo od farnosti:</p>
+    <ul class="joined">
+      <li>Košice-Sever <span>· Podhradová, Budimír, Družstevná pri Hornáde</span></li>
+      <li>Košice-Ťahanovce</li>
+    </ul>
+    <p class="intro">Ďalšie farnosti postupne pribúdajú. Pri ostatných appka ukáže pravidelné časy omší a spovedania, ak ich farnosť zverejňuje, a bohoslužby v okolí. Chcete, aby bola v appke aj vaša farnosť? Povedzte o nej svojmu kňazovi.</p>
+  </div>
+</section>
+
 <section id="farnosti">
   <div class="wrap">
     <div class="parish">
@@ -313,6 +345,21 @@
   </div>
 </section>
 
+<section class="cta" id="stiahnut">
+  <div class="wrap">
+    <h2>Stiahnite si Môj chrám</h2>
+    <p class="intro">Pre iPhone, iPad a telefóny s Androidom. Zadarmo a bez reklám.</p>
+    <div class="stores">
+        <a href="https://apps.apple.com/sk/app/id6834092980"><img src="obrazky/app-store.png" alt="Stiahnuť na App Store" width="161" height="54"></a>
+        <a href="https://play.google.com/store/apps/details?id=sk.mojchram.app&amp;hl=sk"><img src="obrazky/google-play.png" alt="Získajte to na Google Play" width="140" height="54"></a>
+      </div>
+    <div class="qr">
+      <figure><img src="obrazky/qr-app-store.png" alt="QR kód na appku Môj chrám v App Store" width="150" height="150" loading="lazy"><figcaption>iPhone · App Store</figcaption></figure>
+      <figure><img src="obrazky/qr-google-play.png" alt="QR kód na appku Môj chrám v Google Play" width="150" height="150" loading="lazy"><figcaption>Android · Google Play</figcaption></figure>
+    </div>
+  </div>
+</section>
+
 <!-- Sem neskôr príde časť „Podporiť vývoj“ (číslo účtu a QR kód) -->
 
 <section>
@@ -324,7 +371,10 @@
         <p>Modlitebná appka od toho istého autora: svätý ruženec, novény, litánie a ďalšie modlitby. Zadarmo, bez reklám a funguje aj bez internetu.</p>
         <div class="row">
           <a class="btn" href="https://domenicofr.github.io/rosario-app/">Viac o Rosario</a>
+          <a class="btn ghost" href="https://apps.apple.com/sk/app/id6828379016">App Store</a>
+          <a class="btn ghost" href="https://play.google.com/store/apps/details?id=sk.rosario.app&amp;hl=sk">Google Play</a>
           <a class="btn ghost ig" href="https://www.instagram.com/rosarioappka/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg>@rosarioappka</a>
+          <a class="btn ghost fb" href="https://www.facebook.com/profile.php?id=61596998283880"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.6 21v-8.2h2.8l.4-3.2h-3.2V7.6c0-.9.3-1.6 1.6-1.6h1.7V3.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.4v3.2h2.8V21z"/></svg>Facebook</a>
         </div>
       </div>
     </div>
@@ -339,6 +389,8 @@
       <li><a href="mailto:d_franka@icloud.com">Kontakt</a></li>
       <li><a href="https://moj-chram.web.app/zasady-sukromia.html">Zásady súkromia</a></li>
       <li><a href="https://domenicofr.github.io/rosario-app/">Rosario</a></li>
+      <li><a href="https://www.instagram.com/rosarioappka/">Instagram @rosarioappka</a></li>
+      <li><a href="https://www.facebook.com/profile.php?id=61596998283880">Facebook</a></li>
     </ul>
     <p>© 2026 Môj chrám</p>
   </div>
