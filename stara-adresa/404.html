@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Môj chrám sa presťahoval na mojchram.sk</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://mojchram.sk/">
+<meta http-equiv="refresh" content="3; url=https://mojchram.sk/">
+<script>
+  // Zachová cestu za /moj-chram-app/, query aj hash.
+  (function () {
+    var cesta = location.pathname.replace(/^\/moj-chram-app\/?/, '');
+    location.replace('https://mojchram.sk/' + cesta + location.search + location.hash);
+  })();
+</script>
+<style>
+  body { margin: 0; font: 18px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #F6F6F3; color: #1B2333; }
+  main { max-width: 640px; margin: 0 auto; padding: 64px 20px; }
+  a { color: #22427A; font-weight: 700; }
+  @media (prefers-color-scheme: dark) { body { background: #121314; color: #ECEDEF; } a { color: #A7BEEA; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Môj chrám</h1>
+  <p><a href="https://mojchram.sk/">Stránka sa presťahovala na mojchram.sk</a></p>
+</main>
+</body>
+</html>
