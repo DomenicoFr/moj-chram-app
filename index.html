@@ -6,15 +6,15 @@
 <title>Môj chrám – aplikácia pre farnosti | oznamy a bohoslužby v mobile</title>
 <meta name="description" content="Môj chrám je bezplatná aplikácia pre farnosti na iPhone a Android. Oznamy, časy svätých omší a spovedania a upozornenia z vašej farnosti na jednom mieste. Bez reklám a bez účtu.">
 <link rel="canonical" href="https://mojchram.sk/">
-<meta name="theme-color" content="#FBF9F4" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#15161A" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#22427A">
 <link rel="icon" href="ikona.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="pismo/atkinson-latin.woff2" as="font" type="font/woff2" crossorigin>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Môj chrám – aplikácia pre farnosti">
 <meta property="og:description" content="Oznamy, bohoslužby a upozornenia z vašej farnosti na jednom mieste. Zadarmo a bez reklám.">
 <meta property="og:url" content="https://mojchram.sk/">
-<meta property="og:image" content="https://mojchram.sk/obrazky/ikona-512.png">
+<meta property="og:image" content="https://mojchram.sk/obrazky/zdielanie.jpg">
 <meta property="og:locale" content="sk_SK">
 <script type="application/ld+json">
 {
@@ -33,268 +33,323 @@
 }
 </script>
 <style>
+/* Písmo Atkinson Hyperlegible Next: navrhnuté pre slabšie vidiacich (Braille Institute), licencia OFL.
+   Je uložené na našom webe, nič sa nesťahuje od Googlu.
+   Číslice sú zo systémového písma: Atkinson má preškrtnutú nulu, v časoch omší by miatla. */
+@font-face{font-family:Atkinson;src:url(pismo/atkinson-latin-ext.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0,U+2C60-2C7F}
+@font-face{font-family:Atkinson;src:url(pismo/atkinson-latin.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0000-002F,U+003A-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212}
 *{box-sizing:border-box;margin:0}
-:root{--modra:#22427A;--zlata:#B08D2E;--zlaty-text:#84651A;--text:#1B2333;--tlm:#474F60;--bg:#FBF9F4;--karta:#fff;--ciara:#E6E0D2;--ram:#14181f;
-  --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif}
-@media (prefers-color-scheme:dark){:root{--modra:#A7BEEA;--zlata:#C9A54A;--zlaty-text:#D9BA6A;--text:#ECEDEF;--tlm:#B7BABF;--bg:#15161A;--karta:#1E2025;--ciara:#35373D;--ram:#000}}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+:root{--modra:#22427A;--tmava:#1A3460;--zlata:#E6C67A;--text:#1B2333;--tlm:#4A5264;--bg:#F6F6F3;--list:#fff;--ciara:#CFD3DB;--odkaz:#22427A;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--modra:#1D3764;--tmava:#14284A;--text:#ECEDEF;--tlm:#B4B9C3;--bg:#14161B;--list:#1E2127;--ciara:#3A3F4A;--odkaz:#A9C1EE}}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{font:18px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
-img{max-width:100%;height:auto;display:block}
-a{color:var(--modra);text-underline-offset:3px}
-:focus-visible{outline:3px solid var(--zlaty-text);outline-offset:3px;border-radius:6px}
-.skip{position:absolute;left:-999px;top:8px;background:var(--karta);padding:10px 16px;border-radius:8px;z-index:20}
-.skip:focus{left:8px}
-.w{max-width:1120px;margin:0 auto;padding:0 28px}
-header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid transparent}
-header .w{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
-.brand{display:flex;gap:11px;align-items:center;font-family:var(--serif);font-weight:600;font-size:21px;color:var(--text);text-decoration:none}
-.brand img{border-radius:9px}
-header nav{display:flex;gap:28px;align-items:center;font-size:16px}
-header nav a{color:var(--tlm);text-decoration:none;padding:10px 0}
-header nav a:hover{color:var(--text)}
-header nav a.prihlasit{color:var(--modra);font-weight:600}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:52px;padding:0 26px;border-radius:10px;border:0;background:#22427A;color:#fff!important;font-family:inherit;font-weight:600;font-size:17px;line-height:1.2;text-decoration:none;cursor:pointer}
-.btn:hover{background:#1a3564}
-@media (prefers-color-scheme:dark){.btn:not(.ghost){background:#3A5FA8}.btn:not(.ghost):hover{background:#4569b3}}
+body{font:19px/1.55 Atkinson,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--text);background:var(--bg)}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--odkaz);text-underline-offset:.18em}
+:focus-visible{outline:3px solid #C99A2E;outline-offset:3px}
+.skip{position:absolute;left:-999px;top:0;background:#fff;color:#1B2333;padding:12px 18px;z-index:9}.skip:focus{left:0}
+.w{max-width:1180px;margin:0 auto;padding:0 32px}
+h1,h2,h3{line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(50px,8.1vw,108px);font-weight:800;letter-spacing:-.035em;line-height:.95}
+h2{font-size:clamp(33px,4.3vw,54px);font-weight:750;letter-spacing:-.025em}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:8px 24px;border:2px solid #22427A;border-radius:12px;background:#22427A;color:#fff;font:650 18px/1.2 Atkinson,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#1A3460}
+.btn.o{background:none;color:var(--odkaz);border-color:currentColor}
+.btn.o:hover{background:color-mix(in srgb,var(--odkaz) 9%,transparent)}
 .btn[hidden]{display:none}
-.btn.sm{min-height:44px;padding:0 20px;font-size:16px}
-.btn.ghost{background:transparent;color:var(--text)!important;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--tlm) 55%,transparent)}
-.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--tlm)}
-.btn svg{width:21px;height:21px;flex:none}
-.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-h1,h2{font-family:var(--serif);font-weight:600;letter-spacing:-.015em;text-wrap:balance}
-h1{font-size:clamp(42px,6.2vw,76px);line-height:1.05}
-h1 em{display:block;font-style:italic;font-weight:500;color:var(--modra)}
-h2{font-size:clamp(30px,3.7vw,44px);line-height:1.14}
-h3{font-size:20px;line-height:1.3}
-.rule{border:0;height:2px;width:72px;background:var(--zlata);margin:30px 0 0}
-.lead{font-size:21px;color:var(--tlm);max-width:30em;margin:24px 0 32px}
-.intro{font-size:20px;color:var(--tlm);max-width:36em;margin-top:14px}
-.eyebrow{font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--zlaty-text);margin-bottom:16px}
-.stores{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-.stores a{display:block;border-radius:9px}.stores img{height:52px;width:auto}
-.ticks{list-style:none;padding:0;display:flex;gap:10px 24px;flex-wrap:wrap;margin-top:26px;font-size:16px;color:var(--tlm)}
-.ticks li::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--zlata);margin-right:9px;vertical-align:middle}
-section{padding:96px 0;scroll-margin-top:72px}
-.line{border-top:1px solid var(--ciara)}
-.hero{padding:64px 0 96px}
-.dva{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
-.phone{border-radius:44px;overflow:hidden;box-shadow:0 0 0 9px var(--ram),0 40px 80px -34px rgba(60,45,10,.5);max-width:310px;margin:0 auto;background:var(--ram)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0 56px;margin-top:52px}
-.f{padding:30px 0;border-top:1px solid var(--ciara)}
-.f .n{display:block;font-family:Georgia,serif;font-size:15px;color:var(--zlaty-text);letter-spacing:.1em;margin-bottom:12px}
-.f p{color:var(--tlm);font-size:17px;margin-top:8px}
-.shots{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:52px}
-.shots figure{margin:0}
-.shots img{border-radius:26px;box-shadow:0 0 0 6px var(--ram),0 24px 50px -24px rgba(60,45,10,.4);width:100%}
-.shots figcaption{text-align:center;color:var(--tlm);font-size:16px;margin-top:18px}
-.panel{background:var(--karta);border-radius:6px;box-shadow:inset 0 0 0 1px var(--ciara);padding:64px}
-.panel.dva{gap:56px}
-.panel p{color:var(--tlm);margin-top:16px}
-.body{list-style:none;padding:0;display:grid;gap:26px}
-.body li{padding-left:22px;border-left:2px solid var(--zlata)}
-.body strong{display:block}.body span{color:var(--tlm);font-size:17px}
-.joined{list-style:none;padding:0;margin:36px 0 0;display:grid;gap:0;max-width:44em}
-.joined li{padding:18px 0;border-top:1px solid var(--ciara);font-family:var(--serif);font-size:24px}
-.joined li:last-child{border-bottom:1px solid var(--ciara)}
-.joined span{font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:var(--tlm);display:block}
-.note{margin-top:28px;max-width:40em;color:var(--tlm)}
-.letter{margin-top:56px}
-.letter blockquote{margin:22px 0 0;padding:22px 26px;background:var(--bg);border-left:2px solid var(--zlata);border-radius:0 6px 6px 0;font-family:var(--serif);font-size:19px;line-height:1.6;color:var(--text)}
-.letter .ok{margin-top:14px;font-size:16px;color:var(--tlm);min-height:1.6em}
-.privacy{max-width:44em}
-.privacy p{color:var(--tlm);margin-top:16px;font-size:19px}
-.cta{text-align:center}
-.cta .intro{margin-inline:auto}
-.cta .stores{justify-content:center;margin-top:32px}
-.qr{display:flex;justify-content:center;gap:48px;margin-top:44px}
-.qr figure{margin:0}.qr img{background:#fff;padding:10px;border-radius:6px;box-shadow:0 0 0 1px var(--ciara)}
-.qr figcaption{font-size:15px;color:var(--tlm);margin-top:10px}
-.sister{display:flex;gap:40px;align-items:center}
-.sister>img{border-radius:22px;flex:none}
-.sister p{max-width:36em}
-footer{border-top:1px solid var(--ciara);font-size:16px;color:var(--tlm);padding:36px 0}
-footer .w{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between}
-footer ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px 28px}
-footer a{color:var(--tlm);display:inline-block;padding:9px 0}
-@media (max-width:900px){
-  header nav{gap:18px}
-  header nav a:not(.btn):not(.prihlasit){display:none}
-  section{padding:64px 0}.hero{padding:36px 0 64px}
-  .dva{grid-template-columns:1fr;gap:44px}
-  .grid{grid-template-columns:1fr 1fr;gap:0 32px}
-  .shots{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:62%;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 28px 6px;margin-inline:-28px;gap:22px}
-  .shots figure{scroll-snap-align:center}
-  .panel{padding:36px 26px}
-  .sister{flex-direction:column;align-items:flex-start;gap:24px}
+@media (prefers-color-scheme:dark){.btn:not(.o){background:#3A5FA8;border-color:#3A5FA8}}
+.rad{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.obchody{display:flex;flex-wrap:wrap;gap:12px}
+.obchody a{border-radius:9px;overflow:hidden}.obchody img{height:54px;width:auto}
+
+/* Modrý vrch s krajinou z appky */
+.vrch{background:var(--modra);color:#fff;position:relative}
+.vrch a:not(.obchody a){color:#fff}
+.vrch header{display:flex;justify-content:space-between;align-items:center;gap:24px;padding-top:22px}
+.znak{display:flex;align-items:center;gap:8px;font-size:23px;font-weight:750;letter-spacing:-.01em;text-decoration:none}
+.znak svg{width:44px;height:44px;margin-top:-6px}
+nav{display:flex;gap:30px;font-size:17px}
+nav a{text-decoration:none;padding:12px 0}nav a:hover{text-decoration:underline}
+.uvod{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:48px;position:relative;z-index:1}
+.uvod>div:first-child{padding:84px 0 300px}
+.uvod p{font-size:23px;line-height:1.45;max-width:27em;margin:30px 0 34px;color:#E3E9F4}
+.uvod .malym{font-size:18px;margin:20px 0 0;color:#C9D4E8}
+.krajina{position:absolute;left:0;right:0;bottom:0;height:250px;overflow:hidden;pointer-events:none}
+.krajina svg{position:absolute;fill:none;stroke:var(--zlata);stroke-linecap:round;stroke-linejoin:round}
+.krajina::after{content:"";position:absolute;left:0;right:0;bottom:46px;height:3px;background:var(--zlata);opacity:.65}
+.kopce{left:0;bottom:46px;width:100%;height:150px}
+.kostol{bottom:10px;width:200px;height:200px;left:max(32px,calc(50% - 558px))}
+.chram{bottom:22px;width:136px;height:136px;left:calc(max(32px,calc(50% - 558px)) + 330px)}
+.tel{position:relative;border-radius:46px;border:9px solid #0E1728;overflow:hidden;background:#F6F6F3}
+.tel::before{content:"6:00";position:absolute;left:34px;top:14px;font-size:15px;line-height:1.3;font-weight:700;color:#1B2333}
+.tel::after{content:"";position:absolute;top:11px;left:50%;width:84px;height:24px;margin-left:-42px;border-radius:12px;background:#0E1728}
+.uvod .tel{align-self:end;margin-bottom:-96px}
+
+/* Otázky */
+.otazky{padding:168px 0 110px}
+.otazky dl{margin-top:44px}
+.otazky dl div{display:grid;grid-template-columns:5fr 7fr;gap:8px 48px;padding:26px 0;border-top:2px solid var(--ciara)}
+.otazky dt{font-size:27px;font-weight:700;line-height:1.2;letter-spacing:-.012em}
+.otazky dd{color:var(--tlm);max-width:33em}
+
+/* Skutočný program */
+.program{padding:0 0 110px}
+.uvodny{max-width:36em;margin-top:18px;color:var(--tlm)}
+.nastenka{display:grid;grid-template-columns:3fr 2fr;gap:28px;margin-top:40px;align-items:start}
+.list{background:var(--list);border-top:10px solid var(--modra);padding:28px 32px 32px}
+@media (prefers-color-scheme:dark){.list{border-top-color:#3A5FA8}}
+.list h3{font-size:29px;letter-spacing:-.015em}
+.list .kde{color:var(--tlm);font-size:17px;margin-top:4px}
+.den{margin-top:26px}
+.den h4{font-size:19px;font-weight:700;padding-bottom:8px;border-bottom:2px solid var(--text)}
+.den table{width:100%;border-collapse:collapse}
+.den th{text-align:left;font-weight:500;vertical-align:top;padding:11px 16px 11px 0;width:42%}
+.den td{padding:11px 0;vertical-align:top}
+.den i{font-style:normal}
+.den tr+tr>*{border-top:1px solid var(--ciara)}
+.den b{font-weight:750;font-variant-numeric:tabular-nums}
+.den td span{display:grid;grid-template-columns:3.4em 1fr}
+.chyba{margin-top:80px;display:grid;grid-template-columns:5fr 7fr;gap:20px 48px;align-items:start}
+.chyba h3{font-size:clamp(27px,3vw,36px);letter-spacing:-.018em}
+.chyba>div>p{color:var(--tlm);margin-top:14px}
+.chyba blockquote{font-size:20px;line-height:1.55;background:var(--list);padding:26px 30px;border-radius:22px 22px 22px 4px}
+.ok{min-height:1.6em;margin-top:12px;color:var(--tlm);font-size:17px}
+
+/* Pre kňazov */
+.knazi{background:var(--modra);color:#fff;padding:104px 0}
+.knazi .w{display:grid;grid-template-columns:7fr 5fr;gap:32px 80px}
+.knazi p{color:#E3E9F4;margin-top:22px;max-width:34em}
+.knazi ul{list-style:none;padding:0;align-self:end}
+.knazi li{padding:18px 0;border-top:2px solid rgba(255,255,255,.28);color:#E3E9F4}
+.knazi li b{color:#fff;display:block;font-size:21px}
+.knazi .btn{background:#fff;color:#22427A;border-color:#fff}.knazi .btn:hover{background:#E3E9F4}
+.knazi .btn.o{background:none;color:#fff;border-color:rgba(255,255,255,.7)}.knazi .btn.o:hover{background:rgba(255,255,255,.12)}
+
+.stiahnut{padding-top:110px;padding-bottom:110px;display:grid;grid-template-columns:7fr 5fr;gap:40px 80px;align-items:center}
+.stiahnut p{color:var(--tlm);margin:18px 0 28px;max-width:33em}
+.kody{display:flex;gap:28px;justify-content:flex-end}
+.kody figure{margin:0}.kody img{background:#fff;padding:12px;border-radius:12px}
+.kody figcaption{font-size:16px;color:var(--tlm);margin-top:8px}
+
+/* Rosario podľa svojej appky: pergamen, pätkové písmo, obrazy, detské kresby (farby z ruzenec/lib/theme.dart) */
+.rosario{--r-bg:#F7F0E0;--r-karta:#FFFCF5;--r-text:#2E2118;--r-tlm:#5C4A3B;--r-hneda:#6B4221;--r-tien:#E2D8C2;background:var(--r-bg);color:var(--r-text);padding:104px 0;font-family:Georgia,"Noto Serif",serif}
+@media (prefers-color-scheme:dark){.rosario{--r-bg:#1A140F;--r-karta:#2B241C;--r-text:#F3EBDF;--r-tlm:#CDBEA9;--r-hneda:#D6A875;--r-tien:#0F0B08}}
+.rosario h2{font-size:clamp(30px,3.6vw,44px);font-weight:700;letter-spacing:-.012em;line-height:1.15}
+.rosario p{color:var(--r-tlm);margin-top:18px;max-width:32em}
+.rosario p a{color:var(--r-hneda)}
+.r1{display:grid;grid-template-columns:7fr 5fr;gap:64px;align-items:center}
+.r1 .obchody{margin-top:28px}
+.siete a{margin-right:22px;display:inline-block;padding:6px 0}
+.dnesny{position:relative;display:block;height:400px;border-radius:24px;overflow:hidden;background:#1d1713;color:#fff;text-decoration:none;box-shadow:0 7px 0 var(--r-tien)}
+.dnesny img{width:100%;height:100%;object-fit:cover}
+.dnesny::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(15,10,5,.86),rgba(15,10,5,.1) 62%)}
+.popis{position:absolute;left:32px;right:32px;bottom:28px;z-index:1;display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px 20px}
+.popis small{grid-column:1/-1;color:#FFD98A;font-size:18px}
+.popis strong{font-size:clamp(27px,3.200vw,38px);line-height:1.15}
+.popis i{font-style:normal;font-weight:700;font-size:17px;background:#fff;color:#6B4221;border-radius:30px;padding:12px 24px}
+.deti{margin-top:72px;background:var(--r-karta);border-radius:24px;overflow:hidden;box-shadow:0 7px 0 var(--r-tien);display:grid;grid-template-columns:1fr 1fr}
+.kresba{width:100%;height:100%;object-fit:cover;min-height:420px}
+.dtext{padding:44px 48px 48px}
+.dtext h2{font-size:clamp(27px,2.8vw,35px)}
+.deti ul{list-style:none;padding:0;margin-top:30px;display:flex;position:relative}
+.deti ul::before{content:"";position:absolute;left:10%;right:10%;top:21px;height:3px;background:#C9B99A}
+.deti li{flex:1;text-align:center;font-size:15px;line-height:1.25;position:relative;color:var(--r-text)}
+.deti li::before{content:"";display:block;width:44px;height:44px;border-radius:50%;margin:0 auto 10px;background:radial-gradient(circle at 34% 28%,#fff 0 9%,transparent 24%),radial-gradient(circle at 50% 45%,var(--z) 55%,color-mix(in srgb,var(--z) 72%,#000) 100%)}
+.omne{padding:96px 0}
+.omne .w{display:grid;grid-template-columns:5fr 7fr;gap:16px 48px}
+.omne p{font-size:23px;line-height:1.5;max-width:31em}
+.omne p+p{font-size:19px;color:var(--tlm);margin-top:18px}
+
+footer{padding:34px 0 44px;font-size:17px;color:var(--tlm)}
+footer .w{display:flex;flex-wrap:wrap;gap:4px 30px}
+footer a{color:inherit;padding:10px 0}footer p{margin-right:auto;padding:10px 0}
+
+@media (max-width:1000px){
+  nav a:not(.s){display:none}
+  .uvod{grid-template-columns:minmax(0,1fr) 270px;gap:28px}
+  .chram{display:none}
+  .nastenka,.chyba,.knazi .w,.stiahnut,.r1,.deti,.omne .w{grid-template-columns:1fr}
+  .r1{gap:44px}.kresba{min-height:0;height:auto}
+  .kody{justify-content:flex-start}
 }
-@media (max-width:560px){
-  body{font-size:17px}.w{padding:0 22px}
-  header nav a.prihlasit{display:none}
-  .grid{grid-template-columns:1fr}
-  .lead{font-size:19px}.intro{font-size:18px}
-  .row .btn{width:100%}
-  .qr{display:none}
-  .phone{max-width:270px}
-  .joined li{font-size:21px}
+@media (max-width:720px){
+  body{font-size:18px}.w{padding:0 22px}
+  .uvod{display:block}
+  .uvod>div:first-child{padding:52px 0 196px}
+  .uvod p{font-size:20px;margin:22px 0 28px}.uvod .malym{font-size:17px}
+  .uvod .tel{display:none}
+  .krajina{height:170px}.kopce{height:100px;bottom:30px}.krajina::after{bottom:30px}
+  .kostol{width:140px;height:140px;bottom:5px;left:14px}
+  .chram{display:block;width:104px;height:104px;bottom:11px;left:auto;right:22px}
+  .otazky{padding:72px 0 80px}
+  .otazky dl div{grid-template-columns:1fr;padding:22px 0}.otazky dt{font-size:24px}
+  .program{padding-bottom:80px}
+  .list{padding:22px 20px 24px;margin:0 -8px}
+  .den th{width:38%}
+  .chyba{margin-top:60px}.chyba blockquote{padding:20px 22px;font-size:18px}
+  .knazi,.stiahnut{padding-top:76px;padding-bottom:76px}
+  .rad .btn{width:100%;justify-content:center;text-align:center}
+  .kody{display:none}
+  .rosario,.omne{padding:72px 0}.dnesny{height:360px;margin:0 -6px}.popis{left:22px;right:22px;bottom:22px;grid-template-columns:1fr}.popis i{justify-self:start;margin-top:12px}
+  .deti{margin:52px -6px 0}.dtext{padding:28px 20px 32px}.deti li{font-size:13px}.deti li::before{width:36px;height:36px}.deti ul::before{top:17px}
+  .omne p{font-size:20px}.omne p+p{font-size:18px}
 }
+/* Veľký telefón na úzkej obrazovke ide pod krajinu */
+.telmobil{display:none}
+@media (max-width:720px){.telmobil{display:block;max-width:270px;margin:56px auto 0}.telmobil+.otazky{padding-top:64px}}
 </style>
 </head>
 <body>
 <a class="skip" href="#obsah">Preskočiť na obsah</a>
-<header>
+<div class="vrch">
   <div class="w">
-    <a class="brand" href="./"><img src="ikona.png" alt="" width="36" height="36">Môj chrám</a>
-    <nav aria-label="Hlavná ponuka">
-      <a href="#funkcie">Funkcie</a>
-      <a href="#zapojene">Zapojené farnosti</a>
-      <a href="#farnosti">Pre farnosti</a>
-      <a href="#rosario">Rosario</a>
-      <a class="prihlasit" href="sprava/">Správa farnosti</a>
-      <a class="btn sm" href="#stiahnut">Stiahnuť</a>
-    </nav>
+    <header>
+      <a class="znak" href="./"><svg viewBox="0 0 100 100" fill="none" stroke="#E6C67A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M50 6V19M45 11H55M40 34 50 19 60 34M42 34V82M58 34V82M53 43a3 3 0 1 1-6 0a3 3 0 1 1 6 0M42 50 20 60V82M58 50 80 60V82M12 82H88M47 82V75a3 3 0 0 1 6 0V82"/></svg>Môj chrám</a>
+      <nav aria-label="Hlavná ponuka">
+        <a href="#zapojene">Zapojené farnosti</a>
+        <a href="#farnosti">Pre kňazov</a>
+        <a href="#stiahnut">Stiahnuť</a>
+        <a href="#rosario">Rosario</a>
+        <a class="s" href="sprava/">Správa farnosti</a>
+      </nav>
+    </header>
+    <div class="uvod">
+      <div>
+        <h1>Kedy je dnes omša?</h1>
+        <p>Alebo liturgia, ak ste gréckokatolíci. Otvoríte Môj chrám a viete to. Aj čo je v oznamoch, kedy sa spovedá a či sa niečo nezmenilo.</p>
+        <div class="obchody">
+      <a href="https://apps.apple.com/sk/app/id6834092980"><img src="obrazky/app-store.png" alt="Stiahnuť na App Store" width="161" height="54"></a>
+      <a href="https://play.google.com/store/apps/details?id=sk.mojchram.app&amp;hl=sk"><img src="obrazky/google-play.png" alt="Získajte to na Google Play" width="140" height="54"></a>
+    </div>
+        <p class="malym">Zadarmo, bez reklám a bez prihlasovania.</p>
+      </div>
+      <div class="tel"><img src="obrazky/snimka-domov.jpg" alt="Domov v appke Môj chrám: najbližšia svätá omša dnes o 7:00 a dlaždice Bohoslužby, Spovedanie, Kostoly, Kontakt a V okolí" width="640" height="1390"></div>
+    </div>
   </div>
-</header>
+  <div class="krajina" aria-hidden="true">
+    <svg class="kopce" viewBox="0 0 1440 150" preserveAspectRatio="none"><g stroke-width="2.500"><path vector-effect="non-scaling-stroke" opacity=".5" d="M0 92C200 10 420 20 690 126"/><path vector-effect="non-scaling-stroke" opacity=".35" d="M470 96C700 24 900 30 1130 138"/><path vector-effect="non-scaling-stroke" opacity=".45" d="M930 104C1120 40 1290 34 1440 70"/></g></svg>
+    <svg class="kostol" viewBox="0 0 100 100" stroke-width="3"><path d="M50 6V19M45 11H55M40 34 50 19 60 34M42 34V82M58 34V82M53 43a3 3 0 1 1-6 0a3 3 0 1 1 6 0M42 50 20 60V82M58 50 80 60V82M12 82H88M47 82V75a3 3 0 0 1 6 0V82"/></svg>
+    <svg class="chram" viewBox="0 0 100 100" stroke-width="3.600"><path d="M50 4V22M46.5 8H53.5M43 12.5H57M45.500 17.5H54.500M50 22C43 28 39 32 39 37H61C61 32 57 28 50 22ZM41 37V48M59 37V48M30 48H70M30 48V82M70 48V82M30 60 18 66V82M70 60 82 66V82M12 82H88M45 82V72a5 5 0 0 1 10 0V82"/></svg>
+  </div>
+</div>
+
 <main id="obsah">
-<section class="hero">
-  <div class="w dva">
+<div class="tel telmobil"><img src="obrazky/snimka-domov.jpg" alt="Domov v appke Môj chrám s najbližšou svätou omšou" width="640" height="1390"></div>
+<section class="otazky" id="funkcie">
+  <div class="w">
+    <h2>Čo sa ľudia pýtajú pred kostolom</h2>
+    <dl>
+      <div><dt>Čo hovoril pán farár v oznamoch?</dt><dd>Oznamy sú v appke hneď, ako ich farnosť zverejní. Prečítate si ich veľkým písmom a pošlete ďalej tomu, kto v nedeľu nebol.</dd></div>
+      <div><dt>Bude dnes večer omša, či ju presunuli?</dt><dd>Keď farnosť čas zmení, môže vám prísť upozornenie. Sami si vyberiete, čo vám má chodiť.</dd></div>
+      <div><dt>Kedy sa spovedá?</dt><dd>Spovedanie má svoje miesto, zvlášť pre každý kostol farnosti.</dd></div>
+      <div><dt>Som u rodičov. Kde je tu najbližšia omša?</dt><dd>Pridáte si aj druhú farnosť. A v časti V okolí vidno bohoslužby v obciach naokolo.</dd></div>
+      <div><dt>Ako dám odslúžiť omšu?</dt><dd>O úmysel požiadate z telefónu, ak to vaša farnosť ponúka. Rovnako sa dá opýtať kňaza.</dd></div>
+      <div><dt>Do kedy je dnes otvorený farský úrad?</dt><dd>Úradné hodiny, telefón aj cesta ku kostolu sú na jedno ťuknutie.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="program" id="zapojene">
+  <div class="w">
+    <h2>Najbližšie bohoslužby v zapojených farnostiach</h2>
+    <p class="uvodny">Toto nie je ukážka. Program je priamo z appky, tak ako ho farnosť zverejnila.</p>
+    <div class="nastenka">
+      <article class="list" data-farnost="gk-kosice-sever"><h3>Košice-Sever</h3><p class="kde">Gréckokatolícka farnosť. Podhradová, Budimír, Družstevná pri Hornáde</p><div class="dni"></div></article>
+      <article class="list" data-farnost="gk-kosice-tahanovce"><h3>Košice-Ťahanovce</h3><p class="kde">Gréckokatolícka farnosť</p><div class="dni"></div></article>
+    </div>
+    <p class="uvodny" style="margin-top:30px">Ďalšie farnosti pribúdajú. Pri ostatných appka ukáže pravidelné časy omší a spovedania, ak ich farnosť zverejňuje. Oznamy ani upozornenia z nich zatiaľ nechodia.</p>
+
+    <div class="chyba">
+      <div>
+        <h3>Vaša farnosť tu nie je?</h3>
+        <p>Zapojiť ju môže kňaz. Pošlite mu túto správu, pokojne si ju upravte.</p>
+      </div>
+      <div>
+        <blockquote id="sprava-knazovi">Dobrý deň, pán farár, chcem Vám dať do pozornosti appku Môj chrám. Farnosť v nej zverejňuje oznamy a program bohoslužieb a posiela farníkom upozornenia, napríklad pri zmene omše. Oznamy si vie zobrať aj z webu farnosti, takže ich netreba písať dvakrát. Pre veriacich je zadarmo a bez reklám. Viac je na https://mojchram.sk/#farnosti. Potešilo by ma, keby v nej bola aj naša farnosť.</blockquote>
+        <div class="rad">
+          <a class="btn" href="mailto:?subject=Appka%20M%C3%B4j%20chr%C3%A1m%20pre%20na%C5%A1u%20farnos%C5%A5&amp;body=Dobr%C3%BD%20de%C5%88%2C%20p%C3%A1n%20far%C3%A1r%2C%20chcem%20V%C3%A1m%20da%C5%A5%20do%20pozornosti%20appku%20M%C3%B4j%20chr%C3%A1m.%20Farnos%C5%A5%20v%20nej%20zverej%C5%88uje%20oznamy%20a%20program%20bohoslu%C5%BEieb%20a%20posiela%20farn%C3%ADkom%20upozornenia%2C%20napr%C3%ADklad%20pri%20zmene%20om%C5%A1e.%20Oznamy%20si%20vie%20zobra%C5%A5%20aj%20z%20webu%20farnosti%2C%20tak%C5%BEe%20ich%20netreba%20p%C3%ADsa%C5%A5%20dvakr%C3%A1t.%20Pre%20veriacich%20je%20zadarmo%20a%20bez%20rekl%C3%A1m.%20Viac%20je%20na%20https%3A//mojchram.sk/%23farnosti.%20Pote%C5%A1ilo%20by%20ma%2C%20keby%20v%20nej%20bola%20aj%20na%C5%A1a%20farnos%C5%A5.">Poslať e-mailom</a>
+          <button class="btn o" type="button" id="zdielat" hidden>Poslať cez WhatsApp alebo SMS</button>
+          <button class="btn o" type="button" id="kopirovat" hidden>Skopírovať správu</button>
+        </div>
+        <p class="ok" id="skopirovane" role="status"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="knazi" id="farnosti">
+  <div class="w">
     <div>
-      <p class="eyebrow">Appka pre farnosti</p>
-      <h1>Vaša farnosť <em>vždy po ruke</em></h1>
-      <hr class="rule" aria-hidden="true">
-      <p class="lead">Oznamy, časy svätých omší a spovedania a upozornenia z vašej farnosti na jednom mieste. Vyberiete si svoj kostol a appka vám dá vedieť, keď sa niečo zmení.</p>
-      <div class="stores">
-        <a href="https://apps.apple.com/sk/app/id6834092980"><img src="obrazky/app-store.png" alt="Stiahnuť na App Store" width="161" height="54"></a>
-        <a href="https://play.google.com/store/apps/details?id=sk.mojchram.app&amp;hl=sk"><img src="obrazky/google-play.png" alt="Získajte to na Google Play" width="140" height="54"></a>
+      <h2>Pre kňazov: oznamy už napísané máte. To stačí.</h2>
+      <p>Nahráte PDF, ktoré aj tak tlačíte na nástenku, a appka z neho vyberie program bohoslužieb aj oznamy. Vy ich skontrolujete a zverejníte. Ak ich dávate na web farnosti, vie si ich s vaším súhlasom zobrať odtiaľ.</p>
+      <div class="rad">
+        <a class="btn" href="mailto:info@mojchram.sk?subject=M%C3%B4j%20chr%C3%A1m%20%E2%80%93%20zapojenie%20farnosti">Napíšte nám o svojej farnosti</a>
+        <a class="btn o" id="sprava" href="sprava/">Otvoriť Správu farnosti</a>
       </div>
-      <ul class="ticks">
-        <li>Zadarmo</li>
-        <li>Bez reklám</li>
-        <li>Bez účtu</li>
-        <li>Pre rímskokatolícke aj gréckokatolícke farnosti</li>
-      </ul>
     </div>
-    <div class="phone"><img src="obrazky/snimka-domov.jpg" alt="Domovská obrazovka appky Môj chrám s najbližšou svätou omšou a dlaždicami Bohoslužby, Spovedanie, Kostoly, Kontakt a V okolí" width="603" height="1311"></div>
-  </div>
-</section>
-
-<section id="funkcie" class="line">
-  <div class="w">
-    <h2>Všetko z farnosti v jednej appke</h2>
-    <p class="intro">Jednoduchá na ovládanie, s veľkým písmom a veľkými tlačidlami, aby sa v nej vyznal každý.</p>
-    <div class="grid">
-      <div class="f"><span class="n" aria-hidden="true">01</span><h3>Oznamy</h3><p>Farské oznamy hneď po zverejnení, prehľadne a s veľkým písmom.</p></div>
-      <div class="f"><span class="n" aria-hidden="true">02</span><h3>Bohoslužby a spovedanie</h3><p>Časy svätých omší a liturgií na celý týždeň, úmysly a kedy sa spovedá.</p></div>
-      <div class="f"><span class="n" aria-hidden="true">03</span><h3>Upozornenia</h3><p>Nový oznam, zmena omše alebo mimoriadna udalosť. Vyberiete si, čo chcete dostávať.</p></div>
-      <div class="f"><span class="n" aria-hidden="true">04</span><h3>Kostoly a v okolí</h3><p>Viac farností naraz, napríklad doma aj u rodičov, a kde je najbližšia omša v okolí.</p></div>
-      <div class="f"><span class="n" aria-hidden="true">05</span><h3>Úmysly a otázky</h3><p>Požiadajte o úmysel svätej omše alebo sa opýtajte kňaza, ak to farnosť ponúka.</p></div>
-      <div class="f"><span class="n" aria-hidden="true">06</span><h3>Podujatia a spoločenstvá</h3><p>Púte, stretnutia a správy pre miništrantov či zbor, s prihlásením priamo v appke.</p></div>
-    </div>
-    <div class="shots" tabindex="0" role="group" aria-label="Ukážky obrazoviek appky">
-      <figure><img src="obrazky/snimka-bohosluzby.jpg" alt="Bohoslužby na celý týždeň" loading="lazy" width="603" height="1311"><figcaption>Bohoslužby</figcaption></figure>
-      <figure><img src="obrazky/snimka-oznamy.jpg" alt="Zoznam farských oznamov" loading="lazy" width="603" height="1311"><figcaption>Oznamy</figcaption></figure>
-      <figure><img src="obrazky/snimka-oznam.jpg" alt="Otvorený farský oznam" loading="lazy" width="603" height="1311"><figcaption>Oznam</figcaption></figure>
-      <figure><img src="obrazky/snimka-kontakt.jpg" alt="Kontakt na farský úrad a úradné hodiny" loading="lazy" width="603" height="1311"><figcaption>Kontakt</figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<section id="zapojene" class="line">
-  <div class="w">
-    <p class="eyebrow">Kde appka funguje naplno</p>
-    <h2>Zapojené farnosti</h2>
-    <p class="intro">Oznamy, program bohoslužieb a upozornenia priamo od farnosti nájdete zatiaľ len v zapojených farnostiach:</p>
-    <ul class="joined">
-      <li>Košice-Sever <span>Gréckokatolícka farnosť · Podhradová, Budimír, Družstevná pri Hornáde</span></li>
-      <li>Košice-Ťahanovce <span>Gréckokatolícka farnosť</span></li>
+    <ul>
+      <li><b>V telefóne aj na počítači</b>Oznam napíšete tam, kde ste. Na počítači stačí prehliadač.</li>
+      <li><b>Úmysly na jednom mieste</b>Milodar ide prevodom rovno na účet farnosti, bez poplatkov.</li>
+      <li><b>Nemusíte na to byť sami</b>Kaplánovi či farníkovi dovolíte presne to, čo chcete.</li>
     </ul>
-    <p class="note">Ďalšie farnosti postupne pribúdajú. Pri ostatných appka ukáže pravidelné časy omší a spovedania, ak ich farnosť zverejňuje, a bohoslužby v okolí. Oznamy ani upozornenia z nich zatiaľ nechodia.</p>
+  </div>
+</section>
 
-    <div class="panel letter">
-      <h3>Chýba tu vaša farnosť? Povedzte o appke svojmu kňazovi</h3>
-      <p>Farnosť do appky zapája kňaz. Môžete mu poslať túto krátku správu, pokojne si ju upravte:</p>
-      <blockquote id="sprava-knazovi">Dobrý deň, pán farár, chcem Vám dať do pozornosti appku Môj chrám. Farnosť v nej zverejňuje oznamy a program bohoslužieb a posiela farníkom upozornenia, napríklad pri zmene omše. Oznamy si vie zobrať aj z webu farnosti, takže ich netreba písať dvakrát. Pre veriacich je zadarmo a bez reklám. Viac je na https://mojchram.sk/#farnosti. Potešilo by ma, keby v nej bola aj naša farnosť.</blockquote>
-      <div class="row">
-        <a class="btn" href="mailto:?subject=Appka%20M%C3%B4j%20chr%C3%A1m%20pre%20na%C5%A1u%20farnos%C5%A5&amp;body=Dobr%C3%BD%20de%C5%88%2C%20p%C3%A1n%20far%C3%A1r%2C%20chcem%20V%C3%A1m%20da%C5%A5%20do%20pozornosti%20appku%20M%C3%B4j%20chr%C3%A1m.%20Farnos%C5%A5%20v%20nej%20zverej%C5%88uje%20oznamy%20a%20program%20bohoslu%C5%BEieb%20a%20posiela%20farn%C3%ADkom%20upozornenia%2C%20napr%C3%ADklad%20pri%20zmene%20om%C5%A1e.%20Oznamy%20si%20vie%20zobra%C5%A5%20aj%20z%20webu%20farnosti%2C%20tak%C5%BEe%20ich%20netreba%20p%C3%ADsa%C5%A5%20dvakr%C3%A1t.%20Pre%20veriacich%20je%20zadarmo%20a%20bez%20rekl%C3%A1m.%20Viac%20je%20na%20https%3A//mojchram.sk/%23farnosti.%20Pote%C5%A1ilo%20by%20ma%2C%20keby%20v%20nej%20bola%20aj%20na%C5%A1a%20farnos%C5%A5.">Poslať e-mailom</a>
-        <button class="btn ghost" type="button" id="zdielat" hidden>Poslať cez WhatsApp alebo SMS</button>
-        <button class="btn ghost" type="button" id="kopirovat" hidden>Skopírovať správu</button>
-      </div>
-      <p class="ok" id="skopirovane" role="status"></p>
+<section id="stiahnut">
+  <div class="w stiahnut">
+    <div>
+      <h2>Stiahnite si Môj chrám</h2>
+      <p>Na čítanie oznamov a bohoslužieb sa nikde neprihlasujete. Vaše farnosti a nastavenia ostávajú vo vašom telefóne a údaje nikomu nepredávame. Viac v <a href="zasady-sukromia.html">zásadách súkromia</a>.</p>
+      <div class="obchody">
+      <a href="https://apps.apple.com/sk/app/id6834092980"><img src="obrazky/app-store.png" alt="Stiahnuť na App Store" width="161" height="54"></a>
+      <a href="https://play.google.com/store/apps/details?id=sk.mojchram.app&amp;hl=sk"><img src="obrazky/google-play.png" alt="Získajte to na Google Play" width="140" height="54"></a>
+    </div>
+    </div>
+    <div class="kody">
+      <figure><img src="obrazky/qr-app-store.png" alt="QR kód na appku v App Store" width="164" height="164" loading="lazy"><figcaption>iPhone a iPad</figcaption></figure>
+      <figure><img src="obrazky/qr-google-play.png" alt="QR kód na appku v Google Play" width="164" height="164" loading="lazy"><figcaption>Android</figcaption></figure>
     </div>
   </div>
 </section>
 
-<section id="farnosti" class="line">
+<section class="rosario" id="rosario">
   <div class="w">
-    <div class="panel dva">
+    <div class="r1">
+      <a class="dnesny" href="rosario/" id="dnesny">
+        <img src="obrazky/ruzenec-radostny.jpg" alt="" width="640" height="850" loading="lazy">
+        <span class="popis"><small>Dnešný ruženec</small><strong>Radostný ruženec</strong><i>Viac o Rosario</i></span>
+      </a>
       <div>
-        <p class="eyebrow">Pre kňazov a farnosti</p>
-        <h2>Nič nemusíte písať dvakrát</h2>
-        <p>Appka si oznamy a program bohoslužieb zoberie z toho, čo už zverejňujete na webe alebo v PDF, samozrejme len s vaším súhlasom. Pre veriacich je zadarmo a bez reklám.</p>
-        <div class="row">
-          <a class="btn" href="mailto:info@mojchram.sk?subject=M%C3%B4j%20chr%C3%A1m%20%E2%80%93%20zapojenie%20farnosti">Chcem zapojiť farnosť</a>
-        </div>
-      </div>
-      <ul class="body">
-        <li><strong>Správa v telefóne aj na počítači</strong><span>Oznam, zmena omše či upozornenie farníkom na pár ťuknutí.</span></li>
-        <li><strong>Úmysly bez papierovania</strong><span>Žiadosti o úmysly na jednom mieste, milodar ide prevodom priamo na účet farnosti, bez poplatkov.</span></li>
-        <li><strong>Kňaz, kaplán aj poverení farníci</strong><span>Každý dostane presne tie práva, ktoré mu kňaz pridelí.</span></li>
-      </ul>
+        <h2>Rosario, appka na modlitbu</h2>
+        <p>Navrchu vždy čaká ruženec na dnešný deň. Pri každom tajomstve je obraz, krátke zamyslenie a evanjelium. Sú v nej aj novény, litánie, krížové cesty a príprava na spoveď.</p>
+        <p>Je zadarmo, bez reklám a funguje aj v kostole bez signálu.</p>
+        <div class="obchody">
+      <a href="https://apps.apple.com/sk/app/id6828379016"><img src="obrazky/app-store.png" alt="Rosario: Stiahnuť na App Store" width="161" height="54"></a>
+      <a href="https://play.google.com/store/apps/details?id=sk.rosario.app&amp;hl=sk"><img src="obrazky/google-play.png" alt="Rosario: Získajte to na Google Play" width="140" height="54"></a>
     </div>
-    <div id="sprava" style="margin-top:72px;scroll-margin-top:96px">
-      <h2>Správa farnosti aj na počítači</h2>
-      <p class="intro">Kňaz a poverení farníci zo zapojenej farnosti môžu farnosť spravovať aj v prehliadači na počítači. Pridajú oznam, upravia program bohoslužieb alebo vytvoria podujatie. Prihlásia sa cez Google alebo e-mailom a heslom ako v appke a uvidia tú istú Správu.</p>
-      <div class="row"><a class="btn" href="sprava/">Otvoriť Správu farnosti</a></div>
+        <p class="siete"><a href="https://www.instagram.com/rosarioappka/">Instagram</a> <a href="https://www.facebook.com/profile.php?id=61596998283880">Facebook</a></p>
+      </div>
+    </div>
+    <div class="deti" id="deti">
+      <img class="kresba" src="obrazky/deti-narodenie.webp" alt="Kresba z Ruženca pre deti: narodenie Ježiša v Betleheme" width="1200" height="800" loading="lazy">
+      <div class="dtext">
+        <h2>A v nej aj Ruženec pre deti</h2>
+        <p>Dieťa posúva veľké zrnká prstom a pri každom tajomstve má kreslený obrázok. Za pomodlený desiatok dostane ružu a na konci daruje kyticu Panne Márii.</p>
+        <p>Každý desiatok sa modlí za ľudí v jednej časti sveta:</p>
+        <ul>
+          <li style="--z:#3E9E4F">Afrika</li><li style="--z:#D2453F">Amerika</li><li style="--z:#F4F1EA">Európa</li><li style="--z:#4A7FD0">Austrália a&nbsp;Oceánia</li><li style="--z:#E9B42A">Ázia</li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="sukromie" class="line">
+<section class="omne" id="o-mne">
   <div class="w">
-    <div class="privacy">
-      <p class="eyebrow">Súkromie</p>
-      <h2>Bez účtu a bez sledovania</h2>
-      <p>Na čítanie oznamov a bohoslužieb sa nemusíte nikde prihlasovať. Vaše farnosti a nastavenia sú uložené len vo vašom telefóne. Žiadne reklamy a žiadne predávanie údajov.</p>
-      <p><a href="zasady-sukromia.html">Zásady ochrany súkromia</a></p>
-    </div>
-  </div>
-</section>
-
-<section class="cta line" id="stiahnut">
-  <div class="w">
-    <h2>Stiahnite si Môj chrám</h2>
-    <p class="intro">Pre iPhone, iPad a telefóny s Androidom. Zadarmo a bez reklám.</p>
-    <div class="stores">
-        <a href="https://apps.apple.com/sk/app/id6834092980"><img src="obrazky/app-store.png" alt="Stiahnuť na App Store" width="161" height="54"></a>
-        <a href="https://play.google.com/store/apps/details?id=sk.mojchram.app&amp;hl=sk"><img src="obrazky/google-play.png" alt="Získajte to na Google Play" width="140" height="54"></a>
-      </div>
-    <div class="qr">
-      <figure><img src="obrazky/qr-app-store.png" alt="QR kód na appku Môj chrám v App Store" width="150" height="150" loading="lazy"><figcaption>iPhone · App Store</figcaption></figure>
-      <figure><img src="obrazky/qr-google-play.png" alt="QR kód na appku Môj chrám v Google Play" width="150" height="150" loading="lazy"><figcaption>Android · Google Play</figcaption></figure>
-    </div>
-  </div>
-</section>
-<!-- Sem neskôr príde časť „Podporiť vývoj“ (číslo účtu a QR kód) -->
-
-<section id="rosario" class="line">
-  <div class="w">
-    <div class="sister">
-      <img src="obrazky/rosario.png" alt="Ikona aplikácie Rosario" width="112" height="112" loading="lazy">
-      <div>
-        <p class="eyebrow">Od toho istého autora</p>
-        <h2>Rosario</h2>
-        <p class="intro">Modlitebná appka: svätý ruženec, novény, litánie a ďalšie modlitby. Zadarmo, bez reklám a funguje aj bez internetu.</p>
-        <div class="row">
-          <a class="btn" href="rosario/">Viac o Rosario</a>
-          <a class="btn ghost" href="https://www.instagram.com/rosarioappka/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor"/></svg>Instagram</a>
-          <a class="btn ghost" href="https://www.facebook.com/profile.php?id=61596998283880"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.600c0-.9.3-1.500 1.600-1.500h1.500V4.400c-.3 0-1.200-.1-2.200-.1-2.300 0-3.800 1.400-3.800 3.900v2.300H8v3h2.600V21h2.900z"/></svg>Facebook</a>
-        </div>
-        <div class="stores" style="margin-top:22px">
-          <a href="https://apps.apple.com/sk/app/id6828379016"><img src="obrazky/app-store.png" alt="Rosario na App Store" width="161" height="54" loading="lazy" style="height:44px"></a>
-          <a href="https://play.google.com/store/apps/details?id=sk.rosario.app&amp;hl=sk"><img src="obrazky/google-play.png" alt="Rosario na Google Play" width="140" height="54" loading="lazy" style="height:44px"></a>
-        </div>
-      </div>
+    <h2>Kto to robí</h2>
+    <div>
+      <p>Volám sa Dominik. Chcel som vytvoriť niečo, čo ľuďom uľahčí bežný deň vo farnosti a s Rosariom aj modlitbu. Má to byť pekné, ale hlavne jednoduché, aby sa v tom vyznal každý.</p>
+      <p>Ak vám niečo chýba alebo nefunguje, napíšte mi na <a href="mailto:info@mojchram.sk">info@mojchram.sk</a>.</p>
     </div>
   </div>
 </section>
@@ -303,17 +358,24 @@ footer a{color:var(--tlm);display:inline-block;padding:9px 0}
 <footer>
   <div class="w">
     <p>© 2026 Môj chrám</p>
-    <ul>
-      <li><a href="mailto:info@mojchram.sk">Kontakt</a></li>
-      <li><a href="sprava/">Správa farnosti</a></li>
-      <li><a href="zasady-sukromia.html">Zásady súkromia</a></li>
-      <li><a href="rosario/">Rosario</a></li>
-      <li><a href="https://www.instagram.com/rosarioappka/">Rosario na Instagrame</a></li>
-      <li><a href="https://www.facebook.com/profile.php?id=61596998283880">Rosario na Facebooku</a></li>
-    </ul>
+    <a href="mailto:info@mojchram.sk">info@mojchram.sk</a>
+    <a href="sprava/">Správa farnosti</a>
+    <a href="zasady-sukromia.html">Zásady súkromia</a>
+    <a href="rosario/">Rosario</a>
   </div>
 </footer>
 <script>
+// Obraz dnešného ruženca, rovnako ako na úvode appky Rosario.
+(function () {
+  var r = ['slavnostny', 'radostny', 'bolestny', 'slavnostny', 'svetla', 'bolestny', 'radostny'][new Date().getDay()];
+  var nazvy = { radostny: 'Radostný ruženec', bolestny: 'Bolestný ruženec', slavnostny: 'Slávnostný ruženec', svetla: 'Ruženec svetla' };
+  var vyrez = { radostny: '50% 40%', bolestny: '50% 62%', slavnostny: '50% 24%', svetla: '50% 30%' };
+  var d = document.getElementById('dnesny'), o = d.querySelector('img');
+  o.src = 'obrazky/ruzenec-' + r + '.jpg';
+  o.style.objectPosition = vyrez[r];
+  d.querySelector('strong').textContent = nazvy[r];
+})();
+
 // Správa pre kňaza: skopírovať alebo poslať ďalej (tlačidlá sa ukážu len tam, kde to prehliadač vie).
 (function () {
   var text = document.getElementById('sprava-knazovi').textContent.trim();
@@ -329,6 +391,83 @@ footer a{color:var(--tlm);display:inline-block;padding:9px 0}
     z.hidden = false;
     z.addEventListener('click', function () { navigator.share({ text: text }).catch(function () {}); });
   }
+})();
+
+// Najbližšie bohoslužby z verejného programu (Firestore, najviac 3 čítania na farnosť; hodinu si ich pamätá
+// prehliadač). Keď sa to nepodarí, ostane len názov farnosti a miesta. Úmysly (mená ľudí) sa neukazujú.
+(function () {
+  var MIESTA = { 'kosice-sever': 'Podhradová', 'budimir': 'Budimír', 'druzstevna-pri-hornade': 'Družstevná pri Hornáde' };
+  var DNI = ['Nedeľa', 'Pondelok', 'Utorok', 'Streda', 'Štvrtok', 'Piatok', 'Sobota'];
+  var MES = ['januára', 'februára', 'marca', 'apríla', 'mája', 'júna', 'júla', 'augusta', 'septembra', 'októbra', 'novembra', 'decembra'];
+  // Dátum a čas na Slovensku, aj keď je návštevník v inom pásme.
+  var t = new Date().toLocaleString('sv-SE', { timeZone: 'Europe/Bratislava' });
+  var dnes = t.slice(0, 10), teraz = t.slice(11, 16);
+  function text(f) { return f && f.stringValue || ''; }
+  function zoznam(f) { return f && f.arrayValue && f.arrayValue.values || []; }
+  function prvok(typ, obsah) { var e = document.createElement(typ); if (obsah) e.textContent = obsah; return e; }
+  function nadpisDna(d) {
+    var x = new Date(d + 'T12:00:00Z'), r = Math.round((x - new Date(dnes + 'T12:00:00Z')) / 864e5);
+    return (r === 0 ? 'Dnes, ' : r === 1 ? 'Zajtra, ' : '') + (r < 2 ? DNI[x.getUTCDay()].toLowerCase() : DNI[x.getUTCDay()]) + ' ' + x.getUTCDate() + '. ' + MES[x.getUTCMonth()];
+  }
+  function nacitaj(id) {
+    var kluc = 'program-' + id + '-' + t.slice(0, 13), u;
+    try { u = sessionStorage.getItem(kluc); } catch (e) {}
+    if (u) return Promise.resolve(JSON.parse(u));
+    return fetch('https://firestore.googleapis.com/v1/projects/moj-chram/databases/(default)/documents/farnosti/' + id + ':runQuery', {
+      method: 'POST',
+      body: JSON.stringify({ structuredQuery: {
+        select: { fields: [{ fieldPath: 'od' }, { fieldPath: 'dni' }] },
+        from: [{ collectionId: 'tyzdne' }],
+        where: { fieldFilter: { field: { fieldPath: 'do' }, op: 'GREATER_THAN_OR_EQUAL', value: { stringValue: dnes } } },
+        limit: 3 } })
+    }).then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (odpoved) {
+      var dni = {};
+      odpoved.filter(function (x) { return x.document; }).sort(function (a, b) {
+        return text(a.document.fields.od) < text(b.document.fields.od) ? -1 : 1; // prekryté dni: platí novší týždeň
+      }).forEach(function (x) {
+        zoznam(x.document.fields.dni).forEach(function (d) {
+          var f = d.mapValue.fields;
+          dni[text(f.datum)] = zoznam(f.bohosluzby).map(function (b) {
+            var g = b.mapValue.fields, c = text(g.cas);
+            return { c: c.length === 4 ? '0' + c : c, k: text(g.kostol), n: text(g.nazov) || (text(g.druh) === 'spoved' ? 'spovedanie' : text(g.druh) === 'ine' ? 'bohoslužba' : 'sv. liturgia') };
+          });
+        });
+      });
+      try { sessionStorage.setItem(kluc, JSON.stringify(dni)); } catch (e) {}
+      return dni;
+    });
+  }
+  document.querySelectorAll('[data-farnost]').forEach(function (karta) {
+    var von = karta.querySelector('.dni');
+    nacitaj(karta.dataset.farnost).then(function (dni) {
+      var ukazane = 0;
+      Object.keys(dni).sort().forEach(function (d) {
+        var b = dni[d].filter(function (x) { return d > dnes || (d === dnes && x.c >= teraz); });
+        if (d < dnes || !b.length || ukazane === 2) return;
+        ukazane++;
+        var den = prvok('div'), tab = prvok('table'), miesta = [];
+        den.className = 'den';
+        den.append(prvok('h4', nadpisDna(d)), tab);
+        b.forEach(function (x) { if (miesta.indexOf(x.k) < 0) miesta.push(x.k); });
+        var poradie = Object.keys(MIESTA);
+        miesta.sort(function (a, c) { return poradie.indexOf(a) - poradie.indexOf(c); });
+        miesta.forEach(function (m) {
+          var tr = prvok('tr'), td = prvok('td'), th = prvok('th', MIESTA[m] || '');
+          th.scope = 'row';
+          b.filter(function (x) { return x.k === m; }).sort(function (a, c) { return a.c < c.c ? -1 : 1; }).forEach(function (x) {
+            var s = prvok('span');
+            s.append(prvok('b', x.c === '23:59' ? '24:00' : x.c.replace(/^0/, '')), prvok('i', x.n));
+            td.append(s);
+          });
+          if (MIESTA[m]) tr.append(th);
+          tr.append(td);
+          tab.append(tr);
+        });
+        von.append(den);
+      });
+      if (!ukazane) { var p = prvok('p', 'Program na najbližšie dni farnosť ešte nezverejnila. V appke bude hneď, ako ho pridá.'); p.style.marginTop = '22px'; von.append(p); }
+    }).catch(function () {});
+  });
 })();
 </script>
 </body>
