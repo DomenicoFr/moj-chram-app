@@ -66,7 +66,7 @@ h2{font-size:clamp(33px,4.3vw,54px);font-weight:750;letter-spacing:-.025em}
 .vrch{background:var(--modra);color:#fff;position:relative}
 .vrch a:not(.obchody a){color:#fff}
 .vrch header{display:flex;justify-content:space-between;align-items:center;gap:24px;padding-top:22px}
-.znak{display:flex;align-items:center;gap:8px;font-size:23px;font-weight:750;letter-spacing:-.01em;text-decoration:none}
+.znak{display:flex;align-items:center;min-height:48px;gap:8px;font-size:23px;font-weight:750;letter-spacing:-.01em;text-decoration:none}
 .znak svg{width:44px;height:44px;margin-top:-6px}
 nav{display:flex;gap:30px;font-size:17px}
 nav a{text-decoration:none;padding:12px 0}nav a:hover{text-decoration:underline}
@@ -241,6 +241,7 @@ footer a{color:inherit;padding:10px 0}footer p{margin-right:auto;padding:10px 0}
     <dl>
       <div><dt>Čo hovoril pán farár v oznamoch?</dt><dd>Oznamy sú v appke hneď, ako ich farnosť zverejní. Prečítate si ich veľkým písmom a pošlete ďalej tomu, kto v nedeľu nebol.</dd></div>
       <div><dt>Bude dnes večer omša, či ju presunuli?</dt><dd>Keď farnosť čas zmení, môže vám prísť upozornenie. Sami si vyberiete, čo vám má chodiť.</dd></div>
+      <div><dt>Ako na omšu nezabudnem?</dt><dd>Appka vám ju pripomenie 15 minút, 30 minút alebo hodinu vopred. Najbližšiu môžete mať stále na očiach na ploche telefónu.</dd></div>
       <div><dt>Kedy sa spovedá?</dt><dd>Spovedanie má svoje miesto, zvlášť pre každý kostol farnosti.</dd></div>
       <div><dt>Som u rodičov. Kde je tu najbližšia omša?</dt><dd>Pridáte si aj druhú farnosť. A v časti V okolí vidno bohoslužby v obciach naokolo.</dd></div>
       <div><dt>Ako dám odslúžiť omšu?</dt><dd>O úmysel požiadate z telefónu, ak to vaša farnosť ponúka. Rovnako sa dá opýtať kňaza.</dd></div>
@@ -393,8 +394,8 @@ footer a{color:inherit;padding:10px 0}footer p{margin-right:auto;padding:10px 0}
   }
 })();
 
-// Najbližšie bohoslužby z verejného programu (Firestore, najviac 3 čítania na farnosť; hodinu si ich pamätá
-// prehliadač). Keď sa to nepodarí, ostane len názov farnosti a miesta. Úmysly (mená ľudí) sa neukazujú.
+// Najbližšie bohoslužby z verejného programu (posielac/src/program.js; hodinu si ich pamätá prehliadač).
+// Keď sa to nepodarí, ostane len názov farnosti a miesta. Úmysly (mená ľudí) sa sem vôbec neposielajú.
 (function () {
   var MIESTA = { 'kosice-sever': 'Podhradová', 'budimir': 'Budimír', 'druzstevna-pri-hornade': 'Družstevná pri Hornáde' };
   var DNI = ['Nedeľa', 'Pondelok', 'Utorok', 'Streda', 'Štvrtok', 'Piatok', 'Sobota'];
@@ -402,8 +403,6 @@ footer a{color:inherit;padding:10px 0}footer p{margin-right:auto;padding:10px 0}
   // Dátum a čas na Slovensku, aj keď je návštevník v inom pásme.
   var t = new Date().toLocaleString('sv-SE', { timeZone: 'Europe/Bratislava' });
   var dnes = t.slice(0, 10), teraz = t.slice(11, 16);
-  function text(f) { return f && f.stringValue || ''; }
-  function zoznam(f) { return f && f.arrayValue && f.arrayValue.values || []; }
   function prvok(typ, obsah) { var e = document.createElement(typ); if (obsah) e.textContent = obsah; return e; }
   function nadpisDna(d) {
     var x = new Date(d + 'T12:00:00Z'), r = Math.round((x - new Date(dnes + 'T12:00:00Z')) / 864e5);
@@ -413,26 +412,11 @@ footer a{color:inherit;padding:10px 0}footer p{margin-right:auto;padding:10px 0}
     var kluc = 'program-' + id + '-' + t.slice(0, 13), u;
     try { u = sessionStorage.getItem(kluc); } catch (e) {}
     if (u) return Promise.resolve(JSON.parse(u));
-    return fetch('https://firestore.googleapis.com/v1/projects/moj-chram/databases/(default)/documents/farnosti/' + id + ':runQuery', {
-      method: 'POST',
-      body: JSON.stringify({ structuredQuery: {
-        select: { fields: [{ fieldPath: 'od' }, { fieldPath: 'dni' }] },
-        from: [{ collectionId: 'tyzdne' }],
-        where: { fieldFilter: { field: { fieldPath: 'do' }, op: 'GREATER_THAN_OR_EQUAL', value: { stringValue: dnes } } },
-        limit: 3 } })
-    }).then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (odpoved) {
-      var dni = {};
-      odpoved.filter(function (x) { return x.document; }).sort(function (a, b) {
-        return text(a.document.fields.od) < text(b.document.fields.od) ? -1 : 1; // prekryté dni: platí novší týždeň
-      }).forEach(function (x) {
-        zoznam(x.document.fields.dni).forEach(function (d) {
-          var f = d.mapValue.fields;
-          dni[text(f.datum)] = zoznam(f.bohosluzby).map(function (b) {
-            var g = b.mapValue.fields, c = text(g.cas);
-            return { c: c.length === 4 ? '0' + c : c, k: text(g.kostol), n: text(g.nazov) || (text(g.druh) === 'spoved' ? 'spovedanie' : text(g.druh) === 'ine' ? 'bohoslužba' : 'sv. liturgia') };
-          });
-        });
-      });
+    return fetch('https://mojchram-posielac.mojchram-posielac.workers.dev/program?farnost=' + id).then(function (r) {
+      if (!r.ok) throw r.status;
+      return r.json();
+    }).then(function (odpoved) {
+      var dni = odpoved.dni;
       try { sessionStorage.setItem(kluc, JSON.stringify(dni)); } catch (e) {}
       return dni;
     });
